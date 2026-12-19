@@ -28,3 +28,20 @@ jobs:
         with:
           name: octomatch
           path: dist
+
+  dev:
+    name: Deploy dev
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: octomatch
+          path: website
+
+      - name: Deploy to dev
+        run: |
+          echo "Downloaded artifact contents:"
+          tree website
+          echo "Demo deploy step: replace with your real deploy command."
